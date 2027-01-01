@@ -49,7 +49,9 @@ Options take precedence over environment variables, which are also read from `.e
 | `if-fill`, `if-crop`                      | `fit=fill`                |
 | `if-fit-auto`                             | `fit=auto`                |
 | `if-webp`, `if-avif`, `if-jpeg`, `if-png` | matching `f`              |
-| `if-auto`                                 | omit `f`                  |
+| `if-auto`                                 | omit `f` (default format) |
+
+Without `f`, Image Forge returns WebP. SVG images stay SVG.
 
 Tokens work on any JSX element with a literal `className`, including `next/image` `Image` (which also gets `unoptimized`) and components that pass `src` and `className` to an `<img>`. Only a literal `src` starting with a single `/` is rewritten.
 
