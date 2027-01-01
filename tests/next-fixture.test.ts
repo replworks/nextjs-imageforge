@@ -62,7 +62,9 @@ async function pack(dir: string, destination: string): Promise<string> {
     ["pack", "--json", "--pack-destination", destination],
     { cwd: dir },
   );
-  return join(destination, JSON.parse(stdout)[0].filename);
+  // npm 11 prints an array; npm 12 prints an object keyed by package name.
+  const [packed] = Object.values<{ filename: string }>(JSON.parse(stdout));
+  return join(destination, packed.filename);
 }
 
 function parseImages(html: string): Page {
